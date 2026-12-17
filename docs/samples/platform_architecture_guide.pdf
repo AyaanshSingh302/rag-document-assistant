@@ -1,0 +1,73 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 638 >>
+stream
+BT
+/F1 11 Tf
+54 740 Td
+15 TL
+(1. Vector Indexing Pipeline) Tj T*
+T*
+(The Document Assistant ingests multi-page PDF files using pypdf, normalizes line) Tj T*
+(breaks and de-hyphenates wrapped words, and splits pages via LangChain's) Tj T*
+(RecursiveCharacterTextSplitter using a default chunk size of 900 characters and 180) Tj T*
+(characters of overlap.) Tj T*
+T*
+(Each chunk preserves immutable provenance metadata including document_id, filename,) Tj T*
+(page_number, chunk_index, char_start, char_end, and section_title. Chunks are indexed) Tj T*
+(into Qdrant using both dense cosine vectors and sparse BM25 lexical vectors.) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 709 >>
+stream
+BT
+/F1 11 Tf
+54 740 Td
+15 TL
+(2. Query & Citation Guardrails) Tj T*
+T*
+(At query time, the HybridQdrantRetriever executes dense and sparse Qdrant searches and) Tj T*
+(combines candidate rankings with Reciprocal Rank Fusion \(RRF, k=60\). Maximal Marginal) Tj T*
+(Relevance \(MMR\) reranking selects diverse top-K chunks within the context token) Tj T*
+(budget.) Tj T*
+T*
+(Before invoking the LLM, a relevance gate checks the top calibrated score against) Tj T*
+(MIN_RELEVANCE_SCORE \(default 0.18\). Post-generation, CitationVerifier validates every) Tj T*
+(inline [n] marker, strips out-of-range citation IDs, scores faithfulness, and abstains) Tj T*
+(when groundedness criteria are not satisfied.) Tj T*
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000323 00000 n 
+0000001011 00000 n 
+0000001137 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1896
+%%EOF

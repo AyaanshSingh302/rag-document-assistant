@@ -1,0 +1,61 @@
+[
+  {
+    "id": "sec-encryption-01",
+    "query": "What encryption standard and key rotation cadence are required for data at rest?",
+    "should_abstain": false,
+    "expected_sources": [
+      { "filename": "acme_security_policy.pdf", "page_number": 1 }
+    ],
+    "expected_terms": ["AES-256-GCM", "90 days"]
+  },
+  {
+    "id": "sec-audit-02",
+    "query": "How long are audit logs retained and in what storage format?",
+    "should_abstain": false,
+    "expected_sources": [
+      { "filename": "acme_security_policy.pdf", "page_number": 2 }
+    ],
+    "expected_terms": ["365 days", "WORM"]
+  },
+  {
+    "id": "sec-sla-03",
+    "query": "What are the P1 incident acknowledgement and post-mortem publication SLAs?",
+    "should_abstain": false,
+    "expected_sources": [
+      { "filename": "acme_security_policy.pdf", "page_number": 3 }
+    ],
+    "expected_terms": ["15 minutes", "72 hours"]
+  },
+  {
+    "id": "arch-chunking-04",
+    "query": "What chunk size and overlap are used when indexing PDF documents into Qdrant?",
+    "should_abstain": false,
+    "expected_sources": [
+      { "filename": "platform_architecture_guide.pdf", "page_number": 1 }
+    ],
+    "expected_terms": ["900", "180", "Qdrant"]
+  },
+  {
+    "id": "arch-citation-05",
+    "query": "How do Reciprocal Rank Fusion and MMR reranking work, and when does CitationVerifier abstain?",
+    "should_abstain": false,
+    "expected_sources": [
+      { "filename": "platform_architecture_guide.pdf", "page_number": 2 }
+    ],
+    "expected_terms": ["60", "MMR", "CitationVerifier"]
+  },
+  {
+    "id": "ood-abstain-06",
+    "query": "What is the recipe for baking a sourdough chocolate croissant?",
+    "should_abstain": true,
+    "expected_sources": [],
+    "expected_terms": []
+  },
+  {
+    "id": "ood-abstain-07",
+    "query": "What was the company revenue in Q4 fiscal year 2029 in Japanese Yen?",
+    "should_abstain": true,
+    "expected_sources": [],
+    "expected_terms": []
+  }
+]
